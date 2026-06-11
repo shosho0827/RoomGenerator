@@ -1,0 +1,68 @@
+using UnityEngine;
+
+public class RoomGenerator : MonoBehaviour
+{
+    [Header("部屋のサイズ設定")]
+    public float roomWidth = 10f;     
+    public float roomHeight = 5f;     
+    public float roomDepth = 10f;
+    public float wallThickness = 0.2f; 
+
+    void Start()
+    {
+        GenerateRoom();
+    }
+
+    void GenerateRoom()
+    {
+        
+        GameObject roomParent = new GameObject("GeneratedRoom");
+        roomParent.transform.position = transform.position;
+
+        
+        CreateRoomPart("Floor",
+            new Vector3(roomWidth, wallThickness, roomDepth),
+            new Vector3(0, -wallThickness / 2f, 0),
+            roomParent.transform);
+
+        
+        CreateRoomPart("Ceiling",
+            new Vector3(roomWidth, wallThickness, roomDepth),
+            new Vector3(0, roomHeight + (wallThickness / 2f), 0),
+            roomParent.transform);
+
+        
+        CreateRoomPart("LeftWall",
+            new Vector3(wallThickness, roomHeight, roomDepth),
+            new Vector3(-roomWidth / 2f - (wallThickness / 2f), roomHeight / 2f, 0),
+            roomParent.transform);
+
+        
+        CreateRoomPart("RightWall",
+            new Vector3(wallThickness, roomHeight, roomDepth),
+            new Vector3(roomWidth / 2f + (wallThickness / 2f), roomHeight / 2f, 0),
+            roomParent.transform);
+
+        
+        CreateRoomPart("BackWall",
+            new Vector3(roomWidth + (wallThickness * 2f), roomHeight, wallThickness),
+            new Vector3(0, roomHeight / 2f, roomDepth / 2f + (wallThickness / 2f)),
+            roomParent.transform);
+
+       
+        CreateRoomPart("FrontWall",
+            new Vector3(roomWidth + (wallThickness * 2f), roomHeight, wallThickness),
+            new Vector3(0, roomHeight / 2f, -roomDepth / 2f - (wallThickness / 2f)),
+            roomParent.transform);
+    }
+
+    
+    void CreateRoomPart(string name, Vector3 size, Vector3 position, Transform parent)
+    {
+        GameObject part = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        part.name = name;
+        part.transform.parent = parent;
+        part.transform.localScale = size;
+        part.transform.localPosition = position;
+    }
+}
