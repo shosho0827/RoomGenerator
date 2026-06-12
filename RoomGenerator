@@ -6,7 +6,9 @@ public class RoomGenerator : MonoBehaviour
     public float roomWidth = 10f;     
     public float roomHeight = 5f;     
     public float roomDepth = 10f;
-    public float wallThickness = 0.2f; 
+    public float wallThickness = 0.2f;
+    [Tooltip("")]
+    public bool showWalls = true;
 
     void Start()
     {
@@ -64,5 +66,11 @@ public class RoomGenerator : MonoBehaviour
         part.transform.parent = parent;
         part.transform.localScale = size;
         part.transform.localPosition = position;
+        MeshRenderer renderer = part.GetComponent<MeshRenderer>();
+        if (renderer != null)
+        {
+            // 上で作った showWalls の設定（チェックの有無）を反映させます
+            renderer.enabled = showWalls;
+        }
     }
 }
